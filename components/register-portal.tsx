@@ -36,6 +36,7 @@ import {
 import {
   getFirebaseClientAuth,
   isFirebaseClientConfigured,
+  type FirebaseWebConfig,
 } from "@/lib/firebase-client";
 import type { RegistrationDTO } from "@/lib/types";
 import { formatPhoneDisplay, normalizePhone } from "@/lib/validation";
@@ -61,6 +62,7 @@ interface RegisterPortalProps {
   initialRegistration: RegistrationDTO | null;
   dbConfigured: boolean;
   firebaseAdminConfigured: boolean;
+  firebaseWebConfig: FirebaseWebConfig | null;
 }
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
@@ -70,8 +72,9 @@ export function RegisterPortal({
   initialRegistration,
   dbConfigured,
   firebaseAdminConfigured,
+  firebaseWebConfig,
 }: RegisterPortalProps) {
-  const firebaseClientReady = isFirebaseClientConfigured();
+  const firebaseClientReady = isFirebaseClientConfigured(firebaseWebConfig);
   const otpAvailable = firebaseClientReady && firebaseAdminConfigured;
 
   const [step, setStep] = React.useState<Step>(() => {
@@ -141,7 +144,7 @@ export function RegisterPortal({
   }, []);
 
   function getOrCreateRecaptcha(): RecaptchaVerifier {
-    const auth = getFirebaseClientAuth();
+    const auth = getFirebaseClientAuth(firebaseWebConfig);
     if (!recaptchaRef.current) {
       recaptchaRef.current = new RecaptchaVerifier(auth, "recaptcha-container", {
         size: "invisible",
@@ -199,7 +202,7 @@ export function RegisterPortal({
 
     setSendingOtp(true);
     try {
-      const auth = getFirebaseClientAuth();
+      const auth = getFirebaseClientAuth(firebaseWebConfig);
       const verifier = getOrCreateRecaptcha();
       const result = await signInWithPhoneNumber(auth, normalized, verifier);
       confirmationRef.current = result;
@@ -337,7 +340,7 @@ export function RegisterPortal({
     await fetch("/api/auth/logout", { method: "POST" });
     if (firebaseClientReady) {
       try {
-        await firebaseSignOut(getFirebaseClientAuth());
+        await firebaseSignOut(getFirebaseClientAuth(firebaseWebConfig));
       } catch {
         // Ignore client signout failure
       }

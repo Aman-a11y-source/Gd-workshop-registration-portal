@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
 import { isMongoConfigured } from "@/lib/mongodb";
 import { isFirebaseAdminConfigured } from "@/lib/firebase-admin";
+import { getServerFirebaseWebConfig } from "@/lib/firebase-config-server";
 import { isSuperuserConfigured } from "@/lib/session";
 
 export async function GET() {
-  const firebaseClientConfigured = Boolean(
-    process.env.NEXT_PUBLIC_FIREBASE_API_KEY &&
-      process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN &&
-      process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID &&
-      process.env.NEXT_PUBLIC_FIREBASE_APP_ID
-  );
+  const firebaseClientConfigured = Boolean(getServerFirebaseWebConfig());
 
   return NextResponse.json({
     ok: true,

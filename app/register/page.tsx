@@ -5,6 +5,7 @@ import { RegisterPortal } from "@/components/register-portal";
 import { getParticipantSession } from "@/lib/session";
 import { getRegistrationsCollection, isMongoConfigured } from "@/lib/mongodb";
 import { isFirebaseAdminConfigured } from "@/lib/firebase-admin";
+import { getServerFirebaseWebConfig } from "@/lib/firebase-config-server";
 import { toRegistrationDTO } from "@/lib/mappers";
 import type { RegistrationDTO } from "@/lib/types";
 
@@ -20,6 +21,7 @@ export default async function RegisterPage() {
   const session = await getParticipantSession();
   const dbConfigured = isMongoConfigured();
   const firebaseAdminConfigured = isFirebaseAdminConfigured();
+  const firebaseWebConfig = getServerFirebaseWebConfig();
 
   let initialRegistration: RegistrationDTO | null = null;
   if (session && dbConfigured) {
@@ -50,6 +52,7 @@ export default async function RegisterPage() {
             initialRegistration={initialRegistration}
             dbConfigured={dbConfigured}
             firebaseAdminConfigured={firebaseAdminConfigured}
+            firebaseWebConfig={firebaseWebConfig}
           />
         </div>
       </main>
