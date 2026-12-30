@@ -30,42 +30,77 @@ export function formatPhoneDisplay(phone: string): string {
   return phone;
 }
 
+const phoneSchema = z
+  .string()
+  .trim()
+  .transform((val, ctx) => {
+    const normalized = normalizePhone(val);
+    if (!normalized) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Enter a valid 10-digit Indian mobile number.",
+      });
+      return z.NEVER;
+    }
+    return normalized;
+  });
+
+const passwordSchema = z
+  .string()
+  .min(6, "Password must be at least 6 characters.")
+  .max(128, "Password must be 128 characters or fewer.");
+
+const profileFields = {
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "Please enter your full name (at least 2 characters).")
+    .max(80, "Full name must be 80 characters or fewer.")
+    .regex(/^[A-Za-z][A-Za-z .'-]*$/, "Please use letters and spaces only."),
+  department: z
+    .string()
+    .trim()
+    .min(2, "Please enter or select your department.")
+    .max(80, "Department must be 80 characters or fewer."),
+  year: z.enum(STUDY_YEARS, {
+    message: "Please select your year of study.",
+  }),
+  rollNumber: z
+    .string()
+    .trim()
+    .max(24, "Roll number must be 24 characters or fewer.")
+    .transform((val) => val.toUpperCase())
+    .optional()
+    .or(z.literal("")),
+  experience: z.enum(EXPERIENCE_LEVELS, {
+    message: "Please select your design experience.",
+  }),
+  bringLaptop: z.boolean().default(false),
+  consentContact: z.literal(true, {
+    message: "Please confirm your details are correct so we can contact you.",
+  }),
+};
+
 /**
- * Strict registration payload schema.
+ * Full registration payload (phone + password + profile).
  * Note: college and email fields are intentionally excluded.
  */
-export const registrationSchema = z
+export const registerSchema = z
   .object({
-    fullName: z
-      .string()
-      .trim()
-      .min(2, "Please enter your full name (at least 2 characters).")
-      .max(80, "Full name must be 80 characters or fewer.")
-      .regex(/^[A-Za-z][A-Za-z .'-]*$/, "Please use letters and spaces only."),
-    department: z
-      .string()
-      .trim()
-      .min(2, "Please enter or select your department.")
-      .max(80, "Department must be 80 characters or fewer."),
-    year: z.enum(STUDY_YEARS, {
-      message: "Please select your year of study.",
-    }),
-    rollNumber: z
-      .string()
-      .trim()
-      .max(24, "Roll number must be 24 characters or fewer.")
-      .transform((val) => val.toUpperCase())
-      .optional()
-      .or(z.literal("")),
-    experience: z.enum(EXPERIENCE_LEVELS, {
-      message: "Please select your design experience.",
-    }),
-    bringLaptop: z.boolean().default(false),
-    consentContact: z.literal(true, {
-      message: "Please confirm your details are correct so we can contact you.",
-    }),
+    phone: phoneSchema,
+    password: passwordSchema,
+    ...profileFields,
   })
   .strict();
+
+export const loginSchema = z
+  .object({
+    phone: phoneSchema,
+    password: z.string().min(1, "Enter your password.").max(128),
+  })
+  .strict();
+
+export const registrationSchema = z.object(profileFields).strict();
 
 export type RegistrationInput = z.infer<typeof registrationSchema>;
 
@@ -78,16 +113,11 @@ export const adminLoginSchema = z.object({
   password: z.string().min(1, "Enter your superuser password.").max(128),
 });
 
-export const sessionSchema = z.object({
-  idToken: z.string().min(20, "Missing or invalid verification token."),
-});
-
 /**
  * Neutralize spreadsheet formula injection and properly quote RFC-4180 CSV cells.
  */
 export function csvCell(value: unknown): string {
   let str = value == null ? "" : String(value);
-  // Neutralize leading formula triggers (=, +, -, @, tab, CR)
   if (/^[=+\-@\t\r]/.test(str)) {
     str = `'${str}`;
   }

@@ -9,6 +9,11 @@ export const ADMIN_COOKIE = "mntc_admin";
 const PARTICIPANT_MAX_AGE_SEC = 60 * 60 * 24 * 7; // 7 days
 const ADMIN_MAX_AGE_SEC = 60 * 60 * 24; // 24 hours
 
+export function isSessionConfigured(): boolean {
+  const raw = process.env.SESSION_SECRET?.trim();
+  return Boolean(raw && raw.length >= 16);
+}
+
 function getSecretKey(): Uint8Array {
   const raw = process.env.SESSION_SECRET?.trim();
   if (!raw || raw.length < 16) {
@@ -22,7 +27,7 @@ function getSecretKey(): Uint8Array {
 export interface ParticipantSession {
   role: "participant";
   phone: string;
-  uid: string;
+  regId: string;
 }
 
 export interface AdminSession {
@@ -40,22 +45,16 @@ function cookieOptions(maxAge: number) {
   };
 }
 
-export async function createParticipantToken(
+export async function setParticipantCookie(
   phone: string,
-  uid: string
-): Promise<string> {
-  return new SignJWT({ role: "participant", phone, uid })
+  regId: string
+): Promise<void> {
+  const token = await new SignJWT({ role: "participant", phone, regId })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${PARTICIPANT_MAX_AGE_SEC}s`)
     .sign(getSecretKey());
-}
 
-export async function setParticipantCookie(
-  phone: string,
-  uid: string
-): Promise<void> {
-  const token = await createParticipantToken(phone, uid);
   const store = await cookies();
   store.set(PARTICIPANT_COOKIE, token, cookieOptions(PARTICIPANT_MAX_AGE_SEC));
 }
@@ -75,30 +74,27 @@ export async function getParticipantSession(): Promise<ParticipantSession | null
     if (
       payload.role !== "participant" ||
       typeof payload.phone !== "string" ||
-      typeof payload.uid !== "string"
+      typeof payload.regId !== "string"
     ) {
       return null;
     }
     return {
       role: "participant",
       phone: payload.phone,
-      uid: payload.uid,
+      regId: payload.regId,
     };
   } catch {
     return null;
   }
 }
 
-export async function createAdminToken(identifier: string): Promise<string> {
-  return new SignJWT({ role: "superuser", identifier })
+export async function setAdminCookie(identifier: string): Promise<void> {
+  const token = await new SignJWT({ role: "superuser", identifier })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${ADMIN_MAX_AGE_SEC}s`)
     .sign(getSecretKey());
-}
 
-export async function setAdminCookie(identifier: string): Promise<void> {
-  const token = await createAdminToken(identifier);
   const store = await cookies();
   store.set(ADMIN_COOKIE, token, cookieOptions(ADMIN_MAX_AGE_SEC));
 }
@@ -137,7 +133,7 @@ export function isSuperuserConfigured(): boolean {
   return Boolean(
     process.env.SUPERUSER_PHONE?.trim() &&
       process.env.SUPERUSER_PASSWORD?.length &&
-      process.env.SESSION_SECRET?.trim()
+      isSessionConfigured()
   );
 }
 

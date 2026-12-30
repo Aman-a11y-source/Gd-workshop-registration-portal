@@ -3,7 +3,7 @@ import type { ExperienceLevel, StudyYear } from "@/lib/constants";
 export interface RegistrationDocument {
   regCode: string;
   phone: string;
-  firebaseUid: string;
+  passwordHash: string;
   fullName: string;
   department: string;
   year: StudyYear;

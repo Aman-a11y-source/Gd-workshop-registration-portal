@@ -145,7 +145,7 @@ export function LandingSections() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-[#a78bfa]" aria-hidden="true" />
-              Free · Phone OTP Sign-In
+              Free · Phone Sign-In
             </span>
           </motion.div>
         </div>

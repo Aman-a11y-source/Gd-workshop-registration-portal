@@ -25,7 +25,11 @@ export async function GET(req: Request) {
 
     // Run filtered rows + overall stats in parallel (no waterfall)
     const [docs, aggResult] = await Promise.all([
-      col.find(filter).sort({ createdAt: -1 }).limit(1000).toArray(),
+      col
+        .find(filter, { projection: { passwordHash: 0 } })
+        .sort({ createdAt: -1 })
+        .limit(1000)
+        .toArray(),
       col
         .aggregate<{
           summary: Array<{

@@ -4,15 +4,13 @@ import { Footer } from "@/components/footer";
 import { RegisterPortal } from "@/components/register-portal";
 import { getParticipantSession } from "@/lib/session";
 import { getRegistrationsCollection, isMongoConfigured } from "@/lib/mongodb";
-import { isFirebaseAdminConfigured } from "@/lib/firebase-admin";
-import { getServerFirebaseWebConfig } from "@/lib/firebase-config-server";
 import { toRegistrationDTO } from "@/lib/mappers";
 import type { RegistrationDTO } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Register | MNTC Graphic Design & UI/UX Workshop",
   description:
-    "Sign in with your mobile number via SMS OTP to register for the MNTC Graphic Design & UI/UX Workshop at NIT Durgapur.",
+    "Register or sign in with your mobile number and password for the MNTC Graphic Design & UI/UX Workshop at NIT Durgapur.",
 };
 
 export const dynamic = "force-dynamic";
@@ -20,14 +18,15 @@ export const dynamic = "force-dynamic";
 export default async function RegisterPage() {
   const session = await getParticipantSession();
   const dbConfigured = isMongoConfigured();
-  const firebaseAdminConfigured = isFirebaseAdminConfigured();
-  const firebaseWebConfig = getServerFirebaseWebConfig();
 
   let initialRegistration: RegistrationDTO | null = null;
   if (session && dbConfigured) {
     try {
       const col = await getRegistrationsCollection();
-      const doc = await col.findOne({ phone: session.phone });
+      const doc = await col.findOne(
+        { phone: session.phone },
+        { projection: { passwordHash: 0 } }
+      );
       if (doc) initialRegistration = toRegistrationDTO(doc);
     } catch (err) {
       console.error("[RegisterPage] Failed to load registration:", err);
@@ -48,11 +47,8 @@ export default async function RegisterPage() {
         />
         <div className="relative">
           <RegisterPortal
-            initialPhone={session?.phone ?? null}
             initialRegistration={initialRegistration}
             dbConfigured={dbConfigured}
-            firebaseAdminConfigured={firebaseAdminConfigured}
-            firebaseWebConfig={firebaseWebConfig}
           />
         </div>
       </main>

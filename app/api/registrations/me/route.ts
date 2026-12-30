@@ -21,7 +21,10 @@ export async function GET() {
 
   try {
     const col = await getRegistrationsCollection();
-    const doc = await col.findOne({ phone: session.phone });
+    const doc = await col.findOne(
+      { phone: session.phone },
+      { projection: { passwordHash: 0 } }
+    );
     return NextResponse.json({
       authenticated: true,
       phone: session.phone,
@@ -87,7 +90,7 @@ export async function PUT(req: Request) {
           updatedAt: new Date(),
         },
       },
-      { returnDocument: "after" }
+      { returnDocument: "after", projection: { passwordHash: 0 } }
     );
 
     if (!updated) {

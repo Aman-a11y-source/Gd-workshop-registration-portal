@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${SITE.workshopTitle} | MNTC NIT Durgapur`,
     description:
-      "Create posters, logos, layouts, and app screens from scratch. Hands-on and beginner-friendly. Free registration with phone OTP.",
+      "Create posters, logos, layouts, and app screens from scratch. Hands-on and beginner-friendly. Free registration with phone login.",
     siteName: "Maths N Tech Club, NIT Durgapur",
     type: "website",
   },

@@ -21,7 +21,10 @@ export async function GET(req: Request) {
     const url = new URL(req.url);
     const filter = buildRegistrationFilter(url.searchParams);
     const col = await getRegistrationsCollection();
-    const docs = await col.find(filter).sort({ createdAt: -1 }).toArray();
+    const docs = await col
+      .find(filter, { projection: { passwordHash: 0 } })
+      .sort({ createdAt: -1 })
+      .toArray();
 
     const headers = [
       "Registration ID",
