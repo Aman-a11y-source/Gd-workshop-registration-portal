@@ -17,7 +17,6 @@ import type { RegistrationDTO } from "@/lib/types";
 import { formatPhoneDisplay } from "@/lib/validation";
 import { Button } from "@/components/ui/button";
 import {
-  CmykColorBar,
   PassBarcode,
   StudioCropMarks,
   StudioWordmarkLogo,
@@ -233,11 +232,13 @@ export function WorkshopPass({
             </div>
           </div>
 
-          {/* Bottom CMYK Registration Proof Strip */}
+          {/* Bottom Proof Strip */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#111115] bg-[#111115] px-5 py-2.5 text-[#f7f3e8]">
-            <CmykColorBar />
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#38e57c]">
+              {SITE.dateLabel}
+            </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#f7f3e8]/80">
-              {SITE.scheduleLabel}
+              Time &amp; venue to be announced
             </span>
           </div>
         </motion.div>

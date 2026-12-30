@@ -10,7 +10,6 @@ import {
   MousePointer2,
   PenTool,
   Pipette,
-  Sparkles,
   Type,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -420,7 +419,7 @@ export function StudioArtboard({ className }: { className?: string }) {
                     fontWeight="600"
                     letterSpacing="0.14em"
                   >
-                    MNTC · 2026
+                    MNTC · 2027
                   </text>
                   <text
                     x="302"
@@ -1199,16 +1198,8 @@ export function StudioArtboard({ className }: { className?: string }) {
         <div className="flex items-center gap-2">
           <span
             aria-live="polite"
-            className="inline-flex items-center gap-1 rounded border-[1.5px] border-[#111115] bg-[#111115] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#F7F3E8]"
+            className="inline-flex items-center rounded border-[1.5px] border-[#111115] bg-[#111115] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#F7F3E8]"
           >
-            <Sparkles
-              className="h-2.5 w-2.5 shrink-0"
-              style={{
-                color:
-                  activeSwatch.id === "plum" ? "#38E57C" : activeSwatch.hex,
-              }}
-              aria-hidden="true"
-            />
             {currentTool.status}
           </span>
 

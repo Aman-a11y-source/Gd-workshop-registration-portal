@@ -322,10 +322,7 @@ export function AdminDashboard({
       {/* Header */}
       <div className="flex flex-col gap-4 border-b-2 border-[#111115] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-block rounded-full border-2 border-[#111115] bg-[#ff3b9a] px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#111115]">
-            Superuser Console
-          </span>
-          <h1 className="mt-2.5 text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-4xl">
+          <h1 className="text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-4xl">
             Registrations
           </h1>
         </div>

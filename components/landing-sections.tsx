@@ -2,14 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Award,
-  CalendarClock,
-  Gift,
-  MapPin,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight, Award, CalendarClock, Gift, MapPin } from "lucide-react";
 import {
   LEARNING_PILLARS,
   MARQUEE_ITEMS,
@@ -21,7 +14,6 @@ import { DesignExamples } from "@/components/design-examples";
 import {
   BezierLetterD,
   PenNibIllustration,
-  StarburstBadge,
   StudioCropMarks,
 } from "@/components/studio-graphics";
 
@@ -52,9 +44,8 @@ export function LandingSections() {
 
   return (
     <main id="main" className="flex-1 overflow-x-clip">
-      {/* 1. HERO — NEO-SWISS PRINT STUDIO */}
+      {/* 1. HERO */}
       <section className="relative overflow-hidden border-b-2 border-[#111115] studio-dot-grid">
-        {/* Bauhaus corner geometric accents (inspired by inspo 1) */}
         <svg
           aria-hidden="true"
           viewBox="0 0 160 160"
@@ -75,31 +66,14 @@ export function LandingSections() {
           <circle cx="130" cy="130" r="28" stroke="#FF3B9A" strokeWidth="2" fill="none" />
         </svg>
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8">
+        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Copy & Typographic Lockup */}
             <div className="lg:col-span-6">
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, ease: easeOut }}
-                className="flex flex-wrap items-center gap-3"
-              >
-                <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#111115] bg-[#38e57c] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#111115] studio-shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-[#111115]" aria-hidden="true" />
-                  {SITE.statusLabel}
-                </span>
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#52515c]">
-                  {SITE.editionLabel}
-                </span>
-              </motion.div>
-
-              {/* Signature Typographic Poster Headline */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.06, ease: easeOut }}
-                className="mt-6"
+                transition={{ duration: 0.42, ease: easeOut }}
               >
                 <div className="flex items-end gap-2">
                   <span className="font-serif text-5xl font-normal italic leading-[0.85] text-[#111115] sm:text-6xl">
@@ -130,22 +104,21 @@ export function LandingSections() {
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.14, ease: easeOut }}
+                transition={{ duration: 0.38, delay: 0.08, ease: easeOut }}
                 className="mt-6 max-w-lg text-base font-medium leading-relaxed text-[#26262e] sm:text-lg"
               >
-                Create posters, logos, magazine spreads and app screens from
-                scratch. Hands-on and beginner-friendly — hosted by{" "}
+                Create posters, logos, layouts and app screens from scratch.
+                Hands-on and beginner-friendly — hosted by{" "}
                 <strong className="font-extrabold text-[#111115]">
                   {SITE.clubFull}
                 </strong>
                 , {SITE.institute}.
               </motion.p>
 
-              {/* CTA Row */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.2, ease: easeOut }}
+                transition={{ duration: 0.38, delay: 0.14, ease: easeOut }}
                 className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
               >
                 <Link
@@ -157,23 +130,21 @@ export function LandingSections() {
                 </Link>
                 <a
                   href="#examples"
-                  className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border-2 border-[#111115] bg-white px-6 text-base font-bold text-[#111115] studio-shadow-sm studio-press hover:bg-[#fff5db]"
+                  className="inline-flex min-h-13 items-center justify-center rounded-xl border-2 border-[#111115] bg-white px-6 text-base font-bold text-[#111115] studio-shadow-sm studio-press hover:bg-[#fff5db]"
                 >
-                  <Sparkles className="h-4.5 w-4.5 text-[#c81e6e]" aria-hidden="true" />
                   See examples
                 </a>
               </motion.div>
 
-              {/* Spec badges strip */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.4, delay: 0.28, ease: easeOut }}
+                transition={{ duration: 0.38, delay: 0.2, ease: easeOut }}
                 className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t-2 border-dashed border-[#111115]/25 pt-5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#52515c]"
               >
-                <span>Free Entry</span>
+                <span>{SITE.dateLabel}</span>
                 <span aria-hidden="true" className="text-[#ff3b9a]">•</span>
-                <span>4 Tools</span>
+                <span>Free Entry</span>
                 <span aria-hidden="true" className="text-[#00c2d1]">•</span>
                 <span>Goodies + Certificate</span>
               </motion.div>
@@ -181,26 +152,18 @@ export function LandingSections() {
 
             {/* Right Interactive Studio Artboard */}
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              initial={{ opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.12, ease: easeOut }}
+              transition={{ duration: 0.45, delay: 0.08, ease: easeOut }}
               className="relative lg:col-span-6"
             >
-              <div className="hidden sm:block absolute -top-6 -right-4 z-20 pointer-events-none">
-                <StarburstBadge
-                  label="FREE"
-                  sublabel="2 DAYS"
-                  bg="#FF3B9A"
-                  className="h-22 w-22"
-                />
-              </div>
               <StudioArtboard />
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* 2. PRINT-STRIP MARQUEE */}
+      {/* 2. MARQUEE */}
       <div
         className="studio-marquee relative overflow-hidden border-b-2 border-[#111115] bg-[#111115] py-3.5 text-[#f7f3e8]"
         aria-label="Workshop software and topics"
@@ -218,52 +181,32 @@ export function LandingSections() {
         </div>
       </div>
 
-      {/* 3. EXAMPLES SHOWCASE — WHAT YOU'LL BUILD */}
+      {/* 3. REAL MNTC POSTER GALLERY */}
       <section
         id="examples"
         className="relative scroll-mt-20 border-b-2 border-[#111115] studio-graph-grid"
       >
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <span className="inline-block rounded-full border-2 border-[#111115] bg-[#e0fafc] px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0e3b43]">
-                Workshop Specimens · 01
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-5xl">
-                What you&apos;ll{" "}
-                <span className="font-serif font-normal italic text-[#c81e6e]">
-                  actually
-                </span>{" "}
-                make
-              </h2>
-            </div>
-            <p className="max-w-md text-sm font-medium leading-relaxed text-[#52515c] sm:text-base">
-              Four real studio briefs — from fest posters and golden-ratio logos
-              to magazine spreads and clickable mobile app flows.
-            </p>
-          </div>
-
-          <div className="mt-10">
-            <DesignExamples />
-          </div>
+          <h2 className="mb-8 text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-5xl">
+            Made by{" "}
+            <span className="font-serif font-normal italic text-[#3b1e6d]">
+              MNTC
+            </span>
+          </h2>
+          <DesignExamples />
         </div>
       </section>
 
-      {/* 4. FOUR TOOLS — CONTRAST STUDIO INK SECTION */}
+      {/* 4. FOUR TOOLS */}
       <section
         id="tools"
         className="relative scroll-mt-20 border-b-2 border-[#111115] bg-[#111115] text-[#f7f3e8] studio-ink-grid"
       >
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <span className="inline-block rounded-full border border-[#38e57c] bg-[#38e57c]/15 px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#38e57c]">
-                Creative Stack · 02
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[#f7f3e8] sm:text-5xl">
-                Four industry tools
-              </h2>
-            </div>
+            <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#f7f3e8] sm:text-5xl">
+              Four tools
+            </h2>
             <p className="max-w-md text-sm leading-relaxed text-[#f7f3e8]/75 sm:text-base">
               Learn the exact Adobe + Figma toolkit used by real studios and
               MNTC&apos;s own design vertical.
@@ -323,7 +266,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* 5. ABOUT & LEARNING PILLARS */}
+      {/* 5. ABOUT */}
       <section
         id="about"
         className="scroll-mt-20 border-b-2 border-[#111115] bg-[#f7f3e8] studio-dot-grid"
@@ -331,10 +274,7 @@ export function LandingSections() {
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="inline-block rounded-full border-2 border-[#111115] bg-[#ffe3f1] px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#540b2e]">
-                {SITE.tagline} · 03
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-5xl">
+              <h2 className="text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-5xl">
                 About the event
               </h2>
               <p className="mt-4 text-base font-medium leading-relaxed text-[#26262e]">
@@ -342,15 +282,6 @@ export function LandingSections() {
                 prototyping, then put them straight to work. No boring slides —
                 every concept turns into something on your screen.
               </p>
-              <div className="mt-6 flex items-center gap-3">
-                <PenNibIllustration
-                  accent="#38E57C"
-                  className="h-12 w-12 shrink-0"
-                />
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#52515c]">
-                  Beginner-friendly · Open to 1st, 2nd &amp; 3rd year students
-                </p>
-              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
@@ -383,7 +314,7 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* 6. GOODIES + CERTIFICATE & SCHEDULE */}
+      {/* 6. GOODIES + SCHEDULE */}
       <section className="bg-[#f7f3e8] studio-graph-grid">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="relative grid grid-cols-1 gap-6 p-1 sm:p-2 lg:grid-cols-12">
@@ -431,7 +362,7 @@ export function LandingSections() {
                     className="mt-0.5 h-5 w-5 shrink-0 text-[#3b1e6d]"
                     aria-hidden="true"
                   />
-                  <span>{SITE.scheduleLabel}</span>
+                  <span>{SITE.dateLabel}</span>
                 </p>
                 <p className="mt-3 flex items-start gap-3 text-sm font-medium leading-relaxed text-[#52515c]">
                   <MapPin
@@ -439,8 +370,8 @@ export function LandingSections() {
                     aria-hidden="true"
                   />
                   <span>
-                    NIT Durgapur campus — exact venue &amp; timings will be
-                    shared directly on your registered mobile number.
+                    NIT Durgapur campus — venue &amp; timings will be shared on
+                    your registered mobile number.
                   </span>
                 </p>
               </div>

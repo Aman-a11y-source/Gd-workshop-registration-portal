@@ -297,11 +297,7 @@ export function RegisterPortal({
       )}
     >
       <div className="no-print text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#111115] bg-[#ffb820] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#111115] studio-shadow-sm">
-          {SITE.clubShort} · {SITE.institute}
-        </span>
-
-        <h1 className="mt-4 text-4xl font-extrabold tracking-[-0.035em] text-[#111115] sm:text-5xl">
+        <h1 className="text-4xl font-extrabold tracking-[-0.035em] text-[#111115] sm:text-5xl">
           {view === "login" ? (
             <>
               Welcome{" "}

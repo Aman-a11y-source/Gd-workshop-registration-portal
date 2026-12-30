@@ -7,7 +7,8 @@ export const SITE = {
   workshopShort: "GD & UI/UX Workshop",
   editionLabel: "Two-Day Hands-On Workshop",
   statusLabel: "Registrations open",
-  scheduleLabel: "Date, time and venue: to be announced",
+  dateLabel: "23–24 Jan 2027",
+  scheduleLabel: "23–24 Jan 2027 · Time & venue to be announced",
   email: "mntcnitd@gmail.com",
   instagramHandle: "@mntc.nitd",
   instagramUrl: "https://www.instagram.com/mntc.nitd/",
@@ -124,6 +125,29 @@ export const LEARNING_PILLARS = [
     description:
       "Turn static frames into clickable mobile flows, smart transitions, and dev-ready design systems.",
     swatch: "#00C2D1",
+  },
+] as const;
+
+export const CLUB_POSTERS = [
+  {
+    src: "/posters/DESIGN-UIUX-WORKSHOP-2026.webp",
+    title: "Design & UI/UX Workshop",
+  },
+  {
+    src: "/posters/BUDGET-BATTLE-2026.webp",
+    title: "Budget Battle",
+  },
+  {
+    src: "/posters/MERGERS-4.webp",
+    title: "Mergers Alliance 4.0",
+  },
+  {
+    src: "/posters/MATRIX-2026.webp",
+    title: "Matrix",
+  },
+  {
+    src: "/posters/CARNIVAL-RIDE-2026.webp",
+    title: "Carnival Ride",
   },
 ] as const;
 
