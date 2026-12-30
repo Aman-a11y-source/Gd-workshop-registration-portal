@@ -1,27 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
 import { MotionProvider } from "@/components/motion-provider";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "700"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: `${SITE.workshopTitle} | ${SITE.clubShort} ${SITE.institute}`,
   description:
-    "Register for the hands-on Graphic Design & UI/UX Workshop by Maths N Tech Club (MNTC), NIT Durgapur. Learn Photoshop, Illustrator, InDesign, and Figma from scratch.",
+    "Create posters, logos, editorial spreads and mobile UI screens from scratch. Hands-on Graphic Design & UI/UX Workshop by Maths N Tech Club (MNTC), NIT Durgapur.",
   applicationName: "MNTC GD Workshop Portal",
   keywords: [
     "MNTC",
@@ -37,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${SITE.workshopTitle} | MNTC NIT Durgapur`,
     description:
-      "Create posters, logos, layouts, and app screens from scratch. Hands-on and beginner-friendly. Free registration with phone login.",
+      "Two-day hands-on design studio covering Photoshop, Illustrator, InDesign, and Figma. Free registration.",
     siteName: "Maths N Tech Club, NIT Durgapur",
     type: "website",
   },
@@ -50,8 +62,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08070d",
-  colorScheme: "dark",
+  themeColor: "#f7f3e8",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,12 +76,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
+      className={`${bricolage.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-dvh bg-[#08070d] font-sans text-[#f4f4f7] antialiased flex flex-col">
+      <body className="min-h-dvh bg-[#f7f3e8] font-sans text-[#111115] antialiased flex flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#00ffdf] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#08070d]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:border-2 focus:border-[#111115] focus:bg-[#38e57c] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#111115] focus:shadow-[3px_3px_0_#111115]"
         >
           Skip to main content
         </a>

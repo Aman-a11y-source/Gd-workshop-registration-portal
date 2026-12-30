@@ -86,7 +86,6 @@ export async function PUT(req: Request) {
           rollNumber: data.rollNumber ?? "",
           experience: data.experience,
           bringLaptop: data.bringLaptop,
-          consentContact: true as const,
           updatedAt: new Date(),
         },
       },

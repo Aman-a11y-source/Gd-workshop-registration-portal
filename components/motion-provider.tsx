@@ -9,13 +9,14 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       {children}
       <Toaster
         position="top-center"
-        theme="dark"
         toastOptions={{
           style: {
-            background: "#0e0d19",
-            border: "1px solid rgba(0, 255, 223, 0.25)",
-            color: "#f4f4f7",
-            fontFamily: "var(--font-sans)",
+            background: "#ffffff",
+            border: "2px solid #111115",
+            boxShadow: "4px 4px 0 #111115",
+            color: "#111115",
+            fontFamily: "var(--font-display)",
+            fontWeight: 600,
           },
         }}
       />

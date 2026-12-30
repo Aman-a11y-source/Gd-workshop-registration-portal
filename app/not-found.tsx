@@ -9,25 +9,27 @@ export default function NotFound() {
       <Navbar mode="subpage" />
       <main
         id="main"
-        className="flex flex-1 flex-col items-center justify-center px-4 py-24 text-center"
+        className="flex flex-1 flex-col items-center justify-center studio-dot-grid px-4 py-24 text-center"
       >
-        <p className="font-mono text-sm uppercase tracking-[0.22em] text-[#00ffdf]">
-          Error 404
-        </p>
-        <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-[#f4f4f7]">
-          Page not found
-        </h1>
-        <p className="mt-3 max-w-md text-sm text-[#99a1af]">
-          The page you&apos;re looking for doesn&apos;t exist on the MNTC
-          Graphic Design &amp; UI/UX Workshop portal.
-        </p>
-        <Link
-          href="/"
-          className="mntc-btn-primary mt-8 inline-flex min-h-11 items-center gap-2 rounded-xl px-6 text-sm font-semibold text-white"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to home
-        </Link>
+        <div className="max-w-md rounded-2xl border-2 border-[#111115] bg-white p-8 studio-shadow-lg">
+          <p className="inline-block rounded-full border-2 border-[#111115] bg-[#ffb820] px-3 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[#111115]">
+            Artboard 404
+          </p>
+          <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[#111115]">
+            Page not found
+          </h1>
+          <p className="mt-2 text-sm text-[#52515c]">
+            Looks like this frame wandered off the canvas. Head back to the GD
+            &amp; UI/UX Workshop portal.
+          </p>
+          <Link
+            href="/"
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border-2 border-[#111115] bg-[#38e57c] px-6 text-sm font-bold text-[#111115] studio-shadow-sm studio-press"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to studio
+          </Link>
+        </div>
       </main>
       <Footer />
     </>

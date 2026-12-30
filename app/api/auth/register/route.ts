@@ -75,7 +75,6 @@ export async function POST(req: Request) {
           rollNumber: data.rollNumber ?? "",
           experience: data.experience,
           bringLaptop: data.bringLaptop,
-          consentContact: true as const,
           createdAt: now,
           updatedAt: now,
         };

@@ -10,7 +10,6 @@ export interface RegistrationDocument {
   rollNumber: string;
   experience: ExperienceLevel;
   bringLaptop: boolean;
-  consentContact: true;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -25,7 +24,6 @@ export interface RegistrationDTO {
   rollNumber: string;
   experience: ExperienceLevel;
   bringLaptop: boolean;
-  consentContact: boolean;
   createdAt: string;
   updatedAt: string;
 }

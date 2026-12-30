@@ -7,9 +7,7 @@ import {
   Award,
   CalendarClock,
   Gift,
-  Layers,
   MapPin,
-  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import {
@@ -18,16 +16,18 @@ import {
   SITE,
   WORKSHOP_TOOLS,
 } from "@/lib/constants";
+import { StudioArtboard } from "@/components/studio-artboard";
+import { DesignExamples } from "@/components/design-examples";
 import {
-  CornerCropMarks,
-  HeroBezierCanvas,
-  MathGlyphsLayer,
-  ToolMonogramSvg,
-} from "@/components/workshop-svgs";
+  BezierLetterD,
+  PenNibIllustration,
+  StarburstBadge,
+  StudioCropMarks,
+} from "@/components/studio-graphics";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
-function MarqueeStar() {
+function MarqueeStar({ color }: { color: string }) {
   return (
     <svg
       width="14"
@@ -39,198 +39,234 @@ function MarqueeStar() {
     >
       <path
         d="M8 0L9.9 6.1L16 8L9.9 9.9L8 16L6.1 9.9L0 8L6.1 6.1L8 0Z"
-        fill="#08070d"
+        fill={color}
       />
     </svg>
   );
 }
 
+const STAR_COLORS = ["#38e57c", "#ff3b9a", "#ffb820", "#00c2d1"];
+
 export function LandingSections() {
   const repeatedItems = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
-    <main id="main" className="flex-1">
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/8">
-        {/* Background drafting grid + radial ambient glow */}
-        <div
-          className="pointer-events-none absolute inset-0 mntc-grid-bg mntc-grid-mask"
+    <main id="main" className="flex-1 overflow-x-clip">
+      {/* 1. HERO — NEO-SWISS PRINT STUDIO */}
+      <section className="relative overflow-hidden border-b-2 border-[#111115] studio-dot-grid">
+        {/* Bauhaus corner geometric accents (inspired by inspo 1) */}
+        <svg
           aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -top-28 -left-24 h-80 w-80 rounded-full bg-[#7c3aed]/28 blur-[110px]"
+          viewBox="0 0 160 160"
+          className="pointer-events-none absolute -top-6 -left-6 h-28 w-28 sm:h-40 sm:w-40 opacity-90"
+        >
+          <path d="M0 0H80C80 44.2 44.2 80 0 80V0Z" fill="#00C2D1" />
+          <path d="M80 0H140C140 33.1 113.1 60 80 60V0Z" fill="#3B1E6D" />
+        </svg>
+
+        <svg
           aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 -right-20 h-80 w-80 rounded-full bg-[#00ffdf]/16 blur-[110px]"
-          aria-hidden="true"
-        />
-        <MathGlyphsLayer />
+          viewBox="0 0 160 160"
+          className="pointer-events-none absolute -bottom-8 -right-6 hidden sm:block h-36 w-36 opacity-85"
+        >
+          <circle cx="130" cy="130" r="88" stroke="#111115" strokeWidth="1.5" fill="none" />
+          <circle cx="130" cy="130" r="68" stroke="#111115" strokeWidth="1.5" fill="none" />
+          <circle cx="130" cy="130" r="48" stroke="#111115" strokeWidth="1.5" fill="none" />
+          <circle cx="130" cy="130" r="28" stroke="#FF3B9A" strokeWidth="2" fill="none" />
+        </svg>
 
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pt-14 pb-16 text-center sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: easeOut }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#00ffdf]/35 bg-[#0c0b14]/90 px-4 py-1.5 text-xs font-mono font-medium uppercase tracking-[0.14em] text-[#00ffdf] shadow-[0_0_24px_-8px_rgba(0,255,223,0.45)]"
-          >
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#00ffdf] opacity-60 animate-ping" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00ffdf]" />
-            </span>
-            {SITE.statusLabel}
-          </motion.div>
+        <div className="relative mx-auto max-w-7xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Copy & Typographic Lockup */}
+            <div className="lg:col-span-6">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: easeOut }}
+                className="flex flex-wrap items-center gap-3"
+              >
+                <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#111115] bg-[#38e57c] px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#111115] studio-shadow-sm">
+                  <span className="h-2 w-2 rounded-full bg-[#111115]" aria-hidden="true" />
+                  {SITE.statusLabel}
+                </span>
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#52515c]">
+                  {SITE.editionLabel}
+                </span>
+              </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.06, ease: easeOut }}
-            className="mt-7 text-[2.65rem] font-bold leading-[1.03] tracking-[-0.03em] text-[#f4f4f7] sm:text-6xl lg:text-7xl"
-          >
-            Graphic Design
-            <span className="block mt-1">
-              <span className="mntc-gradient-text">&amp; UI/UX</span>
-            </span>
-            <span className="block mt-1">Workshop</span>
-          </motion.h1>
+              {/* Signature Typographic Poster Headline */}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.06, ease: easeOut }}
+                className="mt-6"
+              >
+                <div className="flex items-end gap-2">
+                  <span className="font-serif text-5xl font-normal italic leading-[0.85] text-[#111115] sm:text-6xl">
+                    Graphic
+                  </span>
+                  <PenNibIllustration
+                    accent="#FFB820"
+                    className="h-10 w-10 shrink-0 -mb-1 sm:h-12 sm:w-12"
+                  />
+                </div>
 
-          {/* Bespoke Pen-Tool Bezier + Calculus Curve SVG */}
-          <div className="mt-6 w-full max-w-lg sm:mt-8">
-            <HeroBezierCanvas />
+                <h1 className="mt-1 flex flex-wrap items-center gap-x-1 text-[3.1rem] font-extrabold leading-[0.92] tracking-[-0.04em] text-[#111115] sm:text-[4.25rem]">
+                  <BezierLetterD className="h-[1.05em] w-[1.05em] shrink-0 -mx-1" />
+                  <span>ESIGN</span>
+                  <span className="sr-only">Graphic Design &amp; UI/UX Workshop</span>
+                </h1>
+
+                <div className="mt-2 flex flex-wrap items-center gap-2.5">
+                  <span className="inline-block rounded-xl border-2 border-[#111115] bg-[#ffb820] px-3.5 py-1 text-2xl font-extrabold tracking-[-0.03em] text-[#111115] studio-shadow-sm sm:text-3xl">
+                    &amp; UI/UX
+                  </span>
+                  <span className="text-3xl font-extrabold tracking-[-0.035em] text-[#3b1e6d] sm:text-4xl">
+                    Workshop
+                  </span>
+                </div>
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.14, ease: easeOut }}
+                className="mt-6 max-w-lg text-base font-medium leading-relaxed text-[#26262e] sm:text-lg"
+              >
+                Create posters, logos, magazine spreads and app screens from
+                scratch. Hands-on and beginner-friendly — hosted by{" "}
+                <strong className="font-extrabold text-[#111115]">
+                  {SITE.clubFull}
+                </strong>
+                , {SITE.institute}.
+              </motion.p>
+
+              {/* CTA Row */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.2, ease: easeOut }}
+                className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+              >
+                <Link
+                  href="/register"
+                  className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border-2 border-[#111115] bg-[#111115] px-8 text-base font-extrabold text-[#f7f3e8] studio-shadow studio-press hover:bg-[#3b1e6d]"
+                >
+                  Register now
+                  <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </Link>
+                <a
+                  href="#examples"
+                  className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border-2 border-[#111115] bg-white px-6 text-base font-bold text-[#111115] studio-shadow-sm studio-press hover:bg-[#fff5db]"
+                >
+                  <Sparkles className="h-4.5 w-4.5 text-[#c81e6e]" aria-hidden="true" />
+                  See examples
+                </a>
+              </motion.div>
+
+              {/* Spec badges strip */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.28, ease: easeOut }}
+                className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t-2 border-dashed border-[#111115]/25 pt-5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#52515c]"
+              >
+                <span>Free Entry</span>
+                <span aria-hidden="true" className="text-[#ff3b9a]">•</span>
+                <span>4 Tools</span>
+                <span aria-hidden="true" className="text-[#00c2d1]">•</span>
+                <span>Goodies + Certificate</span>
+              </motion.div>
+            </div>
+
+            {/* Right Interactive Studio Artboard */}
+            <motion.div
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.12, ease: easeOut }}
+              className="relative lg:col-span-6"
+            >
+              <div className="hidden sm:block absolute -top-6 -right-4 z-20 pointer-events-none">
+                <StarburstBadge
+                  label="FREE"
+                  sublabel="2 DAYS"
+                  bg="#FF3B9A"
+                  className="h-22 w-22"
+                />
+              </div>
+              <StudioArtboard />
+            </motion.div>
           </div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.16, ease: easeOut }}
-            className="mt-5 max-w-xl text-base leading-relaxed text-[#c7c9d4] sm:text-lg"
-          >
-            Create posters, logos, layouts and app screens from scratch.
-            Hands-on and beginner-friendly — hosted by{" "}
-            <span className="font-semibold text-[#f4f4f7]">{SITE.clubFull}</span>,{" "}
-            {SITE.institute}.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.22, ease: easeOut }}
-            className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center"
-          >
-            <Link
-              href="/register"
-              className="mntc-btn-primary inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-8 text-base font-semibold text-white"
-            >
-              Register now
-              <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />
-            </Link>
-            <a
-              href="#tools"
-              className="inline-flex min-h-13 items-center justify-center gap-2 rounded-xl border border-white/14 bg-[#0c0b14]/80 px-6 text-base font-medium text-[#f4f4f7] transition-colors hover:border-[#00ffdf]/50 hover:text-[#00ffdf]"
-            >
-              <Layers className="h-4 w-4" aria-hidden="true" />
-              Explore four tools
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.45, delay: 0.3, ease: easeOut }}
-            className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-mono text-[#99a1af]"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-[#00ffdf]" aria-hidden="true" />
-              {SITE.editionLabel}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#a78bfa]" aria-hidden="true" />
-              Free · Phone Sign-In
-            </span>
-          </motion.div>
         </div>
       </section>
 
-      {/* MARQUEE RIBBON */}
+      {/* 2. PRINT-STRIP MARQUEE */}
       <div
-        className="mntc-marquee relative overflow-hidden border-y border-[#00ffdf]/40 bg-[#00ffdf] py-3 text-[#08070d]"
+        className="studio-marquee relative overflow-hidden border-b-2 border-[#111115] bg-[#111115] py-3.5 text-[#f7f3e8]"
         aria-label="Workshop software and topics"
       >
-        <div className="mntc-marquee-track">
+        <div className="studio-marquee-track">
           {repeatedItems.map((item, idx) => (
             <span
               key={`${item}-${idx}`}
-              className="mx-5 inline-flex items-center gap-5 text-xs font-mono font-bold tracking-[0.18em] sm:text-sm"
+              className="mx-5 inline-flex items-center gap-5 font-mono text-xs font-bold tracking-[0.2em] sm:text-sm"
             >
               <span>{item}</span>
-              <MarqueeStar />
+              <MarqueeStar color={STAR_COLORS[idx % STAR_COLORS.length]} />
             </span>
           ))}
         </div>
       </div>
 
-      {/* ABOUT THE EVENT */}
+      {/* 3. EXAMPLES SHOWCASE — WHAT YOU'LL BUILD */}
       <section
-        id="about"
-        className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
+        id="examples"
+        className="relative scroll-mt-20 border-b-2 border-[#111115] studio-graph-grid"
       >
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#00ffdf]">
-            {SITE.tagline} · 01
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#f4f4f7] sm:text-4xl">
-            About the event
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#c7c9d4] sm:text-lg">
-            Learn visual design, colour theory, typography and interactive
-            prototyping, then put them to work. Ideas will breathe, colours
-            will speak, and screens will come alive — no prior experience
-            required.
-          </p>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {LEARNING_PILLARS.map((pillar, i) => (
-            <motion.article
-              key={pillar.index}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.35, delay: i * 0.05, ease: easeOut }}
-              className="group relative rounded-2xl border border-white/8 bg-[#0c0b14] p-5 transition-colors duration-200 hover:border-[#00ffdf]/35 hover:bg-[#0e0d19]"
-            >
-              <span className="font-mono text-xs font-semibold tracking-[0.16em] text-[#a78bfa]">
-                {pillar.index}
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <span className="inline-block rounded-full border-2 border-[#111115] bg-[#e0fafc] px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0e3b43]">
+                Workshop Specimens · 01
               </span>
-              <h3 className="mt-3 text-lg font-bold text-[#f4f4f7]">
-                {pillar.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#99a1af]">
-                {pillar.description}
-              </p>
-            </motion.article>
-          ))}
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-5xl">
+                What you&apos;ll{" "}
+                <span className="font-serif font-normal italic text-[#c81e6e]">
+                  actually
+                </span>{" "}
+                make
+              </h2>
+            </div>
+            <p className="max-w-md text-sm font-medium leading-relaxed text-[#52515c] sm:text-base">
+              Four real studio briefs — from fest posters and golden-ratio logos
+              to magazine spreads and clickable mobile app flows.
+            </p>
+          </div>
+
+          <div className="mt-10">
+            <DesignExamples />
+          </div>
         </div>
       </section>
 
-      {/* FOUR TOOLS */}
+      {/* 4. FOUR TOOLS — CONTRAST STUDIO INK SECTION */}
       <section
         id="tools"
-        className="border-y border-white/8 bg-[#0a0912]/70 scroll-mt-20"
+        className="relative scroll-mt-20 border-b-2 border-[#111115] bg-[#111115] text-[#f7f3e8] studio-ink-grid"
       >
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#a78bfa]">
+              <span className="inline-block rounded-full border border-[#38e57c] bg-[#38e57c]/15 px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#38e57c]">
                 Creative Stack · 02
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#f4f4f7] sm:text-4xl">
-                Four tools
+              </span>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[#f7f3e8] sm:text-5xl">
+                Four industry tools
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#99a1af]">
-              Every session builds toward a real asset — from posters and
-              vector logos to magazine layouts and interactive app flows.
+            <p className="max-w-md text-sm leading-relaxed text-[#f7f3e8]/75 sm:text-base">
+              Learn the exact Adobe + Figma toolkit used by real studios and
+              MNTC&apos;s own design vertical.
             </p>
           </div>
 
@@ -241,33 +277,41 @@ export function LandingSections() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: i * 0.06, ease: easeOut }}
-                className="group relative flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#0c0b14] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/22 hover:bg-[#0e0d19]"
+                transition={{ duration: 0.35, delay: i * 0.05, ease: easeOut }}
+                className="group relative flex flex-col gap-4 rounded-2xl border-2 border-[#f7f3e8]/20 bg-[#1a1922] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#38e57c]"
               >
-                <div className="flex items-start gap-4">
-                  <ToolMonogramSvg
-                    id={tool.id}
-                    accent={tool.accent}
-                    surfaceTint={tool.surfaceTint}
-                    borderTint={tool.borderTint}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <h3 className="text-xl font-bold text-[#f4f4f7]">
-                      {tool.name}
-                    </h3>
-                    <p className="mt-0.5 text-sm font-medium text-[#c7c9d4]">
-                      {tool.subtitle}
-                    </p>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <span
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border-2 border-[#111115] font-display text-xl font-extrabold shadow-[3px_3px_0_rgba(255,255,255,0.2)] transition-transform duration-200 group-hover:-rotate-3"
+                      style={{ backgroundColor: tool.accent, color: "#111115" }}
+                    >
+                      {tool.monogram}
+                    </span>
+                    <div>
+                      <h3 className="text-xl font-extrabold text-[#f7f3e8] sm:text-2xl">
+                        {tool.name}
+                      </h3>
+                      <p className="text-sm font-medium text-[#f7f3e8]/75">
+                        {tool.subtitle}
+                      </p>
+                    </div>
                   </div>
+                  <span className="hidden rounded-md border border-white/15 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[#f7f3e8]/70 sm:inline-block">
+                    {tool.spec}
+                  </span>
                 </div>
-                <p className="text-sm leading-relaxed text-[#99a1af]">
+
+                <p className="text-sm leading-relaxed text-[#f7f3e8]/80">
                   {tool.description}
                 </p>
+
                 <div className="mt-auto flex flex-wrap gap-2 pt-1">
                   {tool.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-white/10 bg-white/4 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#c7c9d4]"
+                      className="rounded-lg border border-white/18 bg-white/6 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.08em]"
+                      style={{ color: tool.accent }}
                     >
                       {tag}
                     </span>
@@ -279,74 +323,137 @@ export function LandingSections() {
         </div>
       </section>
 
-      {/* GOODIES + CERTIFICATE & SCHEDULE */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.4, ease: easeOut }}
-            className="relative flex flex-col justify-between rounded-2xl border border-dashed border-[#a78bfa]/55 bg-gradient-to-br from-[#7c3aed]/12 via-[#0c0b14] to-[#00ffdf]/6 p-8 lg:col-span-7"
-          >
-            <CornerCropMarks color="rgba(0,255,223,0.55)" />
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00ffdf]/35 bg-[#00ffdf]/10 text-[#00ffdf]">
-                <Gift className="h-5 w-5" aria-hidden="true" />
+      {/* 5. ABOUT & LEARNING PILLARS */}
+      <section
+        id="about"
+        className="scroll-mt-20 border-b-2 border-[#111115] bg-[#f7f3e8] studio-dot-grid"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="inline-block rounded-full border-2 border-[#111115] bg-[#ffe3f1] px-3 py-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#540b2e]">
+                {SITE.tagline} · 03
               </span>
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#a78bfa]/35 bg-[#7c3aed]/15 text-[#a78bfa]">
-                <Award className="h-5 w-5" aria-hidden="true" />
-              </span>
-            </div>
-            <div className="mt-6">
-              <h2 className="text-2xl font-bold tracking-[-0.02em] text-[#f4f4f7] sm:text-3xl">
-                Goodies + certificate for every participant
+              <h2 className="mt-3 text-3xl font-extrabold tracking-[-0.03em] text-[#111115] sm:text-5xl">
+                About the event
               </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#c7c9d4] sm:text-base">
-                Walk away with hands-on workshop projects, an official MNTC
-                participation certificate, and exclusive club goodies.
+              <p className="mt-4 text-base font-medium leading-relaxed text-[#26262e]">
+                Learn visual design, colour theory, typography and interactive
+                prototyping, then put them straight to work. No boring slides —
+                every concept turns into something on your screen.
               </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: easeOut }}
-            className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#0c0b14] p-8 lg:col-span-5"
-          >
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#00ffdf]">
-                Schedule &amp; Venue
-              </p>
-              <p className="mt-4 flex items-start gap-3 text-base font-semibold text-[#f4f4f7]">
-                <CalendarClock
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#a78bfa]"
-                  aria-hidden="true"
+              <div className="mt-6 flex items-center gap-3">
+                <PenNibIllustration
+                  accent="#38E57C"
+                  className="h-12 w-12 shrink-0"
                 />
-                <span>{SITE.scheduleLabel}</span>
-              </p>
-              <p className="mt-3 flex items-start gap-3 text-sm leading-relaxed text-[#99a1af]">
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#00ffdf]"
-                  aria-hidden="true"
-                />
-                <span>
-                  NIT Durgapur campus (exact hall &amp; timings will be shared
-                  on your registered mobile number).
-                </span>
-              </p>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#52515c]">
+                  Beginner-friendly · Open to 1st, 2nd &amp; 3rd year students
+                </p>
+              </div>
             </div>
 
-            <Link
-              href="/register"
-              className="mntc-btn-primary mt-8 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 text-base font-semibold text-white"
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+              {LEARNING_PILLARS.map((pillar, i) => (
+                <motion.article
+                  key={pillar.index}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: i * 0.05, ease: easeOut }}
+                  className="relative overflow-hidden rounded-2xl border-2 border-[#111115] bg-white p-5 studio-shadow-sm"
+                >
+                  <div
+                    className="absolute top-0 left-0 right-0 h-2 border-b-2 border-[#111115]"
+                    style={{ backgroundColor: pillar.swatch }}
+                  />
+                  <span className="mt-2 inline-block font-mono text-xs font-extrabold text-[#52515c]">
+                    {pillar.index}
+                  </span>
+                  <h3 className="mt-1.5 text-xl font-extrabold text-[#111115]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#52515c]">
+                    {pillar.description}
+                  </p>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. GOODIES + CERTIFICATE & SCHEDULE */}
+      <section className="bg-[#f7f3e8] studio-graph-grid">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="relative grid grid-cols-1 gap-6 p-1 sm:p-2 lg:grid-cols-12">
+            <StudioCropMarks />
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.35, ease: easeOut }}
+              className="flex flex-col justify-between rounded-2xl border-2 border-[#111115] bg-[#ffb820] p-8 studio-shadow lg:col-span-7"
             >
-              Register now
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </motion.div>
+              <div className="flex items-center gap-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#111115] bg-white text-[#111115]">
+                  <Gift className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#111115] bg-[#111115] text-[#ffb820]">
+                  <Award className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+              <div className="mt-6">
+                <h2 className="text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#111115] sm:text-4xl">
+                  Goodies + certificate for every participant
+                </h2>
+                <p className="mt-3 max-w-lg text-base font-medium leading-relaxed text-[#111115]/85">
+                  Leave with finished workshop assets, an official MNTC
+                  participation certificate, and exclusive club goodies.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.35, delay: 0.06, ease: easeOut }}
+              className="flex flex-col justify-between rounded-2xl border-2 border-[#111115] bg-white p-8 studio-shadow lg:col-span-5"
+            >
+              <div>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#c81e6e]">
+                  Schedule &amp; Venue
+                </p>
+                <p className="mt-4 flex items-start gap-3 text-lg font-extrabold text-[#111115]">
+                  <CalendarClock
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#3b1e6d]"
+                    aria-hidden="true"
+                  />
+                  <span>{SITE.scheduleLabel}</span>
+                </p>
+                <p className="mt-3 flex items-start gap-3 text-sm font-medium leading-relaxed text-[#52515c]">
+                  <MapPin
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#111115]"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    NIT Durgapur campus — exact venue &amp; timings will be
+                    shared directly on your registered mobile number.
+                  </span>
+                </p>
+              </div>
+
+              <Link
+                href="/register"
+                className="mt-8 inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#111115] bg-[#38e57c] px-6 text-base font-extrabold text-[#111115] studio-shadow-sm studio-press"
+              >
+                Register now
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </motion.div>
+          </div>
         </div>
       </section>
     </main>

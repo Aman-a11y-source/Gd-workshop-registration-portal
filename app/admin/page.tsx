@@ -17,7 +17,7 @@ export default async function AdminPage() {
   return (
     <>
       <Navbar mode="subpage" />
-      <main id="main" className="flex-1">
+      <main id="main" className="flex-1 studio-dot-grid">
         <AdminDashboard
           initialAuthenticated={Boolean(session)}
           superuserConfigured={isSuperuserConfigured()}

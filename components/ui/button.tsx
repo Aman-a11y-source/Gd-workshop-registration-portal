@@ -3,24 +3,26 @@ import { cn } from "@/lib/utils";
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "cyan" | "outline" | "ghost" | "danger";
+  variant?: "primary" | "acid" | "magenta" | "outline" | "ghost" | "danger";
   size?: "sm" | "md" | "lg";
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "md", type = "button", ...props }, ref) => {
+  (
+    { className, variant = "primary", size = "md", type = "button", ...props },
+    ref
+  ) => {
     const base =
-      "inline-flex items-center justify-center gap-2 rounded-xl font-semibold cursor-pointer select-none whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#00ffdf] focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
+      "inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#111115] font-bold cursor-pointer select-none whitespace-nowrap studio-shadow-sm studio-press focus-visible:outline-3 focus-visible:outline-[#ff3b9a] focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none";
 
     const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
-      primary: "mntc-btn-primary text-white",
-      cyan: "bg-[#00ffdf] text-[#08070d] hover:bg-[#33ffe6] shadow-[0_0_24px_-6px_rgba(0,255,223,0.45)] active:scale-[0.985]",
-      outline:
-        "border border-white/14 bg-[#0c0b14]/80 text-[#f4f4f7] hover:border-[#00ffdf]/50 hover:bg-[#0e0d19]",
+      primary: "bg-[#111115] text-[#f7f3e8] hover:bg-[#3b1e6d]",
+      acid: "bg-[#38e57c] text-[#111115]",
+      magenta: "bg-[#ff3b9a] text-[#111115]",
+      outline: "bg-white text-[#111115] hover:bg-[#fff5db]",
       ghost:
-        "text-[#c7c9d4] hover:text-[#f4f4f7] hover:bg-white/6",
-      danger:
-        "bg-[#ef4444]/15 border border-[#ef4444]/35 text-[#fca5a5] hover:bg-[#ef4444]/25 hover:text-white",
+        "border-transparent shadow-none bg-transparent text-[#26262e] hover:bg-[#111115]/8 hover:text-[#111115] hover:shadow-none hover:transform-none",
+      danger: "bg-[#fee2e2] text-[#991b1b] hover:bg-[#ef4444] hover:text-white",
     };
 
     const sizes: Record<NonNullable<ButtonProps["size"]>, string> = {

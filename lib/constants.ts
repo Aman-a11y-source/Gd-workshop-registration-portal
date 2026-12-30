@@ -17,13 +17,7 @@ export const SITE = {
   eventsUrl: "https://mntcnitdgp.co.in/events/design-and-ui-ux-workshop",
 } as const;
 
-export const STUDY_YEARS = [
-  "1st",
-  "2nd",
-  "3rd",
-  "4th",
-  "5th / PG",
-] as const;
+export const STUDY_YEARS = ["1st", "2nd", "3rd"] as const;
 
 export type StudyYear = (typeof STUDY_YEARS)[number];
 
@@ -45,10 +39,6 @@ export const DEPARTMENTS = [
   "Biotechnology (BT)",
   "Metallurgical & Materials Engineering (MME)",
   "Mathematics & Computing",
-  "Physics",
-  "Chemistry",
-  "Management Studies",
-  "Other",
 ] as const;
 
 export const WORKSHOP_TOOLS = [
@@ -56,49 +46,53 @@ export const WORKSHOP_TOOLS = [
     id: "photoshop",
     monogram: "Ps",
     name: "Photoshop",
-    subtitle: "Photo editing, layers and posters",
+    subtitle: "Photo editing, layers & posters",
     description:
-      "Master masking, blend modes, retouching, and colour grading to craft bold event posters and composites.",
-    accent: "#38BDF8",
-    surfaceTint: "rgba(56, 189, 248, 0.10)",
-    borderTint: "rgba(56, 189, 248, 0.28)",
+      "Master masking, blend modes, retouching, halftones, and colour grading to craft bold event posters and composites.",
+    accent: "#00C2D1",
+    bg: "#E0FAFC",
+    ink: "#0E3B43",
+    spec: "RASTER · 300 DPI",
     tags: ["Layers", "Posters", "Retouching"],
   },
   {
     id: "illustrator",
     monogram: "Ai",
     name: "Illustrator",
-    subtitle: "Vector art and logos",
+    subtitle: "Vector art & geometric logos",
     description:
-      "Tame the Pen tool, bezier paths, shape builders, and geometric grids to build razor-sharp logos and icons.",
-    accent: "#FB923C",
-    surfaceTint: "rgba(251, 146, 60, 0.10)",
-    borderTint: "rgba(251, 146, 60, 0.28)",
+      "Tame the Pen tool, bezier paths, shape builders, and grid systems to build razor-sharp brand marks and custom icons.",
+    accent: "#FFB820",
+    bg: "#FFF5DB",
+    ink: "#4A2E00",
+    spec: "VECTOR · SVG / EPS",
     tags: ["Bezier", "Logos", "Vectors"],
   },
   {
     id: "indesign",
     monogram: "Id",
     name: "InDesign",
-    subtitle: "Magazines and page layouts",
+    subtitle: "Magazines & page layouts",
     description:
-      "Design editorial spreads, master pages, multi-column grids, and print-ready magazines like Anveshan.",
-    accent: "#F472B6",
-    surfaceTint: "rgba(244, 114, 182, 0.10)",
-    borderTint: "rgba(244, 114, 182, 0.28)",
-    tags: ["Grids", "Editorial", "Print"],
+      "Design editorial spreads, master pages, multi-column baseline grids, and print-ready magazines like Anveshan.",
+    accent: "#FF3B9A",
+    bg: "#FFE3F1",
+    ink: "#540B2E",
+    spec: "EDITORIAL · CMYK",
+    tags: ["Grids", "Spreads", "Print"],
   },
   {
     id: "figma",
     monogram: "Fig",
     name: "Figma",
-    subtitle: "UI/UX screens and prototypes",
+    subtitle: "UI/UX screens & prototypes",
     description:
-      "Move from wireframes to auto-layout components, design tokens, and clickable app prototypes.",
-    accent: "#00FFDF",
-    surfaceTint: "rgba(0, 255, 223, 0.08)",
-    borderTint: "rgba(0, 255, 223, 0.28)",
-    tags: ["Auto Layout", "UI Kits", "Prototypes"],
+      "Move from wireframes to auto-layout components, design tokens, and clickable mobile app prototypes.",
+    accent: "#38E57C",
+    bg: "#E0FBEA",
+    ink: "#0B3D1F",
+    spec: "INTERFACE · PROTOTYPE",
+    tags: ["Auto Layout", "UI Kits", "Flows"],
   },
 ] as const;
 
@@ -107,25 +101,29 @@ export const LEARNING_PILLARS = [
     index: "01",
     title: "Visual Hierarchy",
     description:
-      "Structure posters, decks, and interfaces so the viewer's eye lands where it matters first.",
+      "Guide the viewer's eye through contrast, scale, alignment, and deliberate negative space.",
+    swatch: "#38E57C",
   },
   {
     index: "02",
     title: "Colour Theory",
     description:
-      "Build harmonious palettes, accessible contrast pairs, and mood-driven lighting across dark and light media.",
+      "Build harmonious palettes, accessible contrast pairs, and print-vs-screen CMYK/RGB thinking.",
+    swatch: "#FF3B9A",
   },
   {
     index: "03",
     title: "Typography",
     description:
-      "Pair expressive display type with clean body fonts, master scale, tracking, and editorial rhythm.",
+      "Pair expressive display type with clean body fonts, master optical tracking, rhythm, and grids.",
+    swatch: "#FFB820",
   },
   {
     index: "04",
     title: "Interactive Prototyping",
     description:
-      "Wire up real user flows, smart transitions, and clickable mobile screens ready for developer handoff.",
+      "Turn static frames into clickable mobile flows, smart transitions, and dev-ready design systems.",
+    swatch: "#00C2D1",
   },
 ] as const;
 

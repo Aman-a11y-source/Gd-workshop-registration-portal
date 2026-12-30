@@ -36,21 +36,11 @@ export default async function RegisterPage() {
   return (
     <>
       <Navbar mode="subpage" />
-      <main id="main" className="relative flex-1 overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 mntc-grid-bg mntc-grid-mask opacity-70"
-          aria-hidden="true"
+      <main id="main" className="relative flex-1 studio-graph-grid">
+        <RegisterPortal
+          initialRegistration={initialRegistration}
+          dbConfigured={dbConfigured}
         />
-        <div
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-72 w-96 rounded-full bg-[#7c3aed]/20 blur-[110px]"
-          aria-hidden="true"
-        />
-        <div className="relative">
-          <RegisterPortal
-            initialRegistration={initialRegistration}
-            dbConfigured={dbConfigured}
-          />
-        </div>
       </main>
       <Footer />
     </>

@@ -14,11 +14,11 @@ export const DialogContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#111115]/60 backdrop-blur-[2px]" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/14 bg-[#0e0d19] p-6 shadow-2xl shadow-black/80 focus:outline-none",
+        "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2 border-[#111115] bg-[#f7f3e8] p-6 text-[#111115] studio-shadow-lg focus:outline-none",
         className
       )}
       {...props}
@@ -26,9 +26,9 @@ export const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close dialog"
-        className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg text-[#99a1af] transition-colors cursor-pointer hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-[#00ffdf]"
+        className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#111115] bg-white text-[#111115] transition-colors cursor-pointer hover:bg-[#ff3b9a]"
       >
-        <X className="h-4 w-4" />
+        <X className="h-4 w-4 stroke-[2.5]" />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPrimitive.Portal>
@@ -39,7 +39,7 @@ export function DialogHeader({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("space-y-2 pr-8", className)} {...props} />;
+  return <div className={cn("space-y-2 pr-10", className)} {...props} />;
 }
 
 export const DialogTitle = React.forwardRef<
@@ -48,7 +48,7 @@ export const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-bold text-[#f4f4f7]", className)}
+    className={cn("text-xl font-extrabold text-[#111115]", className)}
     {...props}
   />
 ));
@@ -60,7 +60,7 @@ export const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm leading-relaxed text-[#99a1af]", className)}
+    className={cn("text-sm leading-relaxed text-[#52515c]", className)}
     {...props}
   />
 ));

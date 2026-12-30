@@ -1,106 +1,120 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* MNTC Official Club Palette (from mntcnitdgp.co.in) */
-  --color-obsidian: #08070d;
-  --color-surface: #0c0b14;
-  --color-surface-elevated: #0e0d19;
-  --color-inset: #07060b;
+  /* Neo-Swiss Print Studio Palette */
+  --color-paper: #f7f3e8;
+  --color-paper-dark: #ede7d6;
+  --color-artboard: #ffffff;
+  --color-ink: #111115;
+  --color-ink-soft: #26262e;
+  --color-ink-muted: #52515c;
 
-  --color-cyan-brand: #00ffdf;
-  --color-cyan-dim: #00b7d7;
-  --color-violet-brand: #7c3aed;
-  --color-violet-mid: #8b5cf6;
-  --color-violet-soft: #a78bfa;
+  --color-acid: #38e57c;
+  --color-acid-deep: #15803d;
+  --color-magenta: #ff3b9a;
+  --color-magenta-deep: #c81e6e;
+  --color-ochre: #ffb820;
+  --color-cyan-ink: #00c2d1;
+  --color-plum: #3b1e6d;
 
-  --color-foreground: #f4f4f7;
-  --color-secondary: #c7c9d4;
-  --color-muted: #99a1af;
+  --color-success: #0f766e;
+  --color-warning: #b45309;
+  --color-danger: #dc2626;
 
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-
-  --font-sans: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  color-scheme: dark;
-  --bg: #08070d;
-  --surface: #0c0b14;
-  --surface-elevated: #0e0d19;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --cyan: #00ffdf;
-  --violet: #7c3aed;
-  --violet-soft: #a78bfa;
-  --fg: #f4f4f7;
-  --muted: #99a1af;
+  color-scheme: light;
+  --paper: #f7f3e8;
+  --ink: #111115;
+  --acid: #38e57c;
+  --magenta: #ff3b9a;
+  --ochre: #ffb820;
+  --cyan-ink: #00c2d1;
+  --plum: #3b1e6d;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg);
+  background-color: var(--paper);
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--fg);
-  font-family: var(--font-sans);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle drafting coordinate grid matching MNTC dark canvas */
-.mntc-grid-bg {
+/* Archival drafting paper dot grid (Inspo 1) */
+.studio-dot-grid {
+  background-image: radial-gradient(rgba(17, 17, 21, 0.16) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+
+/* Crisp studio graph-paper grid (Inspo 2) */
+.studio-graph-grid {
   background-image:
-    linear-gradient(to right, rgba(124, 58, 237, 0.09) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(124, 58, 237, 0.09) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(17, 17, 21, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 21, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Soft radial vignette fading the grid into obsidian edges */
-.mntc-grid-mask {
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+/* Photoshop-style transparency checkerboard */
+.studio-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #ebe6d8 25%, transparent 25%),
+    linear-gradient(-45deg, #ebe6d8 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #ebe6d8 75%),
+    linear-gradient(-45deg, transparent 75%, #ebe6d8 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
 
-/* Brand gradient text (violet -> cyan, mirroring MNTC OG mark) */
-.mntc-gradient-text {
-  background: linear-gradient(95deg, #a78bfa 0%, #7c3aed 28%, #00ffdf 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Dark blueprint drafting grid for ink contrast sections */
+.studio-ink-grid {
+  background-image:
+    linear-gradient(to right, rgba(247, 243, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 243, 232, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Electric violet primary button glow */
-.mntc-btn-primary {
-  background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 52%, #6d28d9 100%);
-  box-shadow:
-    0 0 0 1px rgba(167, 139, 250, 0.35),
-    0 12px 32px -10px rgba(124, 58, 237, 0.65);
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 200ms ease;
+/* Hard-edged print-press offset shadows */
+.studio-shadow {
+  box-shadow: 5px 5px 0 #111115;
+}
+.studio-shadow-sm {
+  box-shadow: 3px 3px 0 #111115;
+}
+.studio-shadow-lg {
+  box-shadow: 8px 8px 0 #111115;
 }
 
-.mntc-btn-primary:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-  box-shadow:
-    0 0 0 1px rgba(0, 255, 223, 0.45),
-    0 16px 38px -10px rgba(124, 58, 237, 0.8),
-    0 0 24px -8px rgba(0, 255, 223, 0.4);
+/* Tactile press button physics */
+.studio-press {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease;
+}
+.studio-press:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #111115;
+}
+.studio-press:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111115;
 }
 
-.mntc-btn-primary:active:not(:disabled) {
-  transform: translateY(0) scale(0.985);
-}
-
-/* Infinite marquee ribbon — GPU-only transform */
-@keyframes mntc-marquee {
+/* Print-strip marquee animation (GPU-only) */
+@keyframes studio-marquee {
   0% {
     transform: translate3d(0, 0, 0);
   }
@@ -108,69 +122,79 @@ body {
     transform: translate3d(-50%, 0, 0);
   }
 }
-
-.mntc-marquee-track {
+.studio-marquee-track {
   display: flex;
   width: max-content;
-  animation: mntc-marquee 26s linear infinite;
+  animation: studio-marquee 24s linear infinite;
   will-change: transform;
 }
-
-.mntc-marquee:hover .mntc-marquee-track {
+.studio-marquee:hover .studio-marquee-track {
   animation-play-state: paused;
 }
 
-/* Gentle vertical drift for decorative math glyphs */
-@keyframes mntc-float-slow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
+/* Slow decorative starburst rotation */
+@keyframes studio-spin {
+  from {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: translate3d(0, -10px, 0) rotate(3deg);
+  to {
+    transform: rotate(360deg);
   }
 }
-
-.mntc-float-a {
-  animation: mntc-float-slow 7.5s ease-in-out infinite;
+.studio-spin-slow {
+  animation: studio-spin 20s linear infinite;
+  transform-origin: center;
 }
 
-.mntc-float-b {
-  animation: mntc-float-slow 9.2s ease-in-out -3s infinite;
+/* Holographic foil sheen strip for Workshop Pass */
+.pass-foil {
+  background: linear-gradient(
+    115deg,
+    #38e57c 0%,
+    #00c2d1 24%,
+    #ffb820 48%,
+    #ff3b9a 74%,
+    #38e57c 100%
+  );
+  background-size: 200% 200%;
 }
 
-.mntc-float-c {
-  animation: mntc-float-slow 8.4s ease-in-out -5s infinite;
+/* Perforation notch divider on ticket pass */
+.pass-perforation {
+  background-image: linear-gradient(
+    to right,
+    #111115 55%,
+    transparent 55%
+  );
+  background-size: 10px 2px;
+  background-repeat: repeat-x;
 }
 
-/* Tactile focus ring across all interactive elements */
+/* High-contrast focus rings */
 :focus-visible {
-  outline: 2px solid #00ffdf;
+  outline: 3px solid #ff3b9a;
   outline-offset: 2px;
 }
 
-/* Selection color */
 ::selection {
-  background: rgba(0, 255, 223, 0.25);
-  color: #f4f4f7;
+  background: #38e57c;
+  color: #111115;
 }
 
-/* Accessibility: honor reduced motion strictly */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .mntc-marquee-track,
-  .mntc-float-a,
-  .mntc-float-b,
-  .mntc-float-c {
+  .studio-marquee-track,
+  .studio-spin-slow {
     animation: none !important;
   }
 }
 
-/* Print-ready pass mode */
+/* Crisp ticket print layout */
 @media print {
   body {
-    background: #08070d !important;
+    background: #ffffff !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -179,18 +203,16 @@ body {
   }
 }
 
-/* Custom sleek scrollbar */
+/* Clean custom scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #08070d;
+  background: #ede7d6;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, 0.28);
+  background: #111115;
+  border: 2px solid #ede7d6;
   border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 223, 0.45);
 }

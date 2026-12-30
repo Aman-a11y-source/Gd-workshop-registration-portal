@@ -14,7 +14,6 @@ export function toRegistrationDTO(
     rollNumber: doc.rollNumber ?? "",
     experience: doc.experience,
     bringLaptop: Boolean(doc.bringLaptop),
-    consentContact: Boolean(doc.consentContact),
     createdAt: doc.createdAt.toISOString(),
     updatedAt: doc.updatedAt.toISOString(),
   };

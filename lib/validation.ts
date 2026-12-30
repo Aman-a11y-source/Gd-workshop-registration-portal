@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EXPERIENCE_LEVELS, STUDY_YEARS } from "@/lib/constants";
+import { DEPARTMENTS, EXPERIENCE_LEVELS, STUDY_YEARS } from "@/lib/constants";
 
 /**
  * Normalize Indian 10-digit mobile number or E.164 phone number to strict E.164.
@@ -57,13 +57,11 @@ const profileFields = {
     .min(2, "Please enter your full name (at least 2 characters).")
     .max(80, "Full name must be 80 characters or fewer.")
     .regex(/^[A-Za-z][A-Za-z .'-]*$/, "Please use letters and spaces only."),
-  department: z
-    .string()
-    .trim()
-    .min(2, "Please enter or select your department.")
-    .max(80, "Department must be 80 characters or fewer."),
+  department: z.enum(DEPARTMENTS, {
+    message: "Please select your department.",
+  }),
   year: z.enum(STUDY_YEARS, {
-    message: "Please select your year of study.",
+    message: "Please select your year of study (1st, 2nd, or 3rd).",
   }),
   rollNumber: z
     .string()
@@ -76,14 +74,11 @@ const profileFields = {
     message: "Please select your design experience.",
   }),
   bringLaptop: z.boolean().default(false),
-  consentContact: z.literal(true, {
-    message: "Please confirm your details are correct so we can contact you.",
-  }),
 };
 
 /**
  * Full registration payload (phone + password + profile).
- * Note: college and email fields are intentionally excluded.
+ * Excluded by requirement: email, college, consentContact, Physics/Chemistry/Management/Other, 4th/5th year.
  */
 export const registerSchema = z
   .object({
